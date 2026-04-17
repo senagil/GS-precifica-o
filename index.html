@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a0a00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GS Precificação">
+<meta name="description" content="Sistema profissional de precificação para padaria">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>GS Gestão de Precificação</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">🥐</div>
+      <div class="logo-text">
+        <span class="logo-title">GS</span>
+        <span class="logo-sub">Gestão de Precificação</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <span class="nav-icon">📊</span><span>Dashboard</span>
+      </a>
+      <a class="nav-item" data-page="ingredientes" onclick="navigate('ingredientes')">
+        <span class="nav-icon">🧺</span><span>Ingredientes</span>
+      </a>
+      <a class="nav-item" data-page="receitas" onclick="navigate('receitas')">
+        <span class="nav-icon">📋</span><span>Receitas</span>
+      </a>
+      <a class="nav-item" data-page="precificacao" onclick="navigate('precificacao')">
+        <span class="nav-icon">💰</span><span>Precificação</span>
+      </a>
+      <a class="nav-item" data-page="gastos" onclick="navigate('gastos')">
+        <span class="nav-icon">📌</span><span>Gastos Fixos</span>
+      </a>
+      <a class="nav-item" data-page="historico" onclick="navigate('historico')">
+        <span class="nav-icon">🗂️</span><span>Histórico</span>
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <button class="btn-ia" onclick="openIA()">✨ Sugestão IA</button>
+    </div>
+  </nav>
+
+  <!-- MOBILE HEADER -->
+  <header class="mobile-header">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <span class="mobile-title">GS Precificação</span>
+    <button class="btn-ia-sm" onclick="openIA()">✨</button>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content" id="main">
+
+    <!-- DASHBOARD -->
+    <section id="page-dashboard" class="page active">
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p class="page-sub">Visão geral</p>
+      </div>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="dash-grid">
+        <div class="card">
+          <h3>⭐ Produtos Mais Lucrativos</h3>
+          <div id="top-produtos"></div>
+        </div>
+        <div class="card">
+          <h3>🔔 Alertas</h3>
+          <div id="alertas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INGREDIENTES -->
+    <section id="page-ingredientes" class="page">
+      <div class="page-header">
+        <h1>Ingredientes</h1>
+        <button class="btn-primary" onclick="abrirModalIngrediente()">+ Novo Ingrediente</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="busca-ingrediente" placeholder="🔍 Buscar ingrediente..." oninput="filtrarIngredientes()">
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="tabela-ingredientes">
+          <thead><tr><th>Nome</th><th>Unidade</th><th>Qtd. Comprada</th><th>Custo Total</th><th>Custo/Unidade</th><th>Ações</th></tr></thead>
+          <tbody id="tbody-ingredientes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- RECEITAS -->
+    <section id="page-receitas" class="page">
+      <div class="page-header">
+        <h1>Receitas</h1>
+        <button class="btn-primary" onclick="abrirModalReceita()">+ Nova Receita</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="busca-receita" placeholder="🔍 Buscar receita..." oninput="filtrarReceitas()">
+      </div>
+      <div id="cards-receitas" class="receitas-grid"></div>
+    </section>
+
+    <!-- PRECIFICAÇÃO -->
+    <section id="page-precificacao" class="page">
+      <div class="page-header">
+        <h1>Calculadora de Markup</h1>
+        <p class="page-sub">Calcule o preço ideal com markup e gastos fixos</p>
+      </div>
+      <div class="calc-grid">
+        <div class="card calc-card">
+          <h3>📦 Selecionar Receita</h3>
+          <select id="sel-receita-calc" class="input" onchange="carregarReceitaCalc()">
+            <option value="">— Selecione uma receita —</option>
+          </select>
+          <div id="resumo-receita-calc" class="resumo-box" style="display:none"></div>
+
+          <h3 style="margin-top:1.5rem">⚙️ Parâmetros de Markup</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Markup (%)</label>
+              <input type="number" id="markup-pct" class="input" value="30" min="0" max="999" oninput="calcularMarkup()">
+            </div>
+            <div class="form-group">
+              <label>Rateio Gastos Fixos (%)</label>
+              <input type="number" id="rateio-pct" class="input" value="10" min="0" max="100" oninput="calcularMarkup()">
+            </div>
+            <div class="form-group">
+              <label>Rendimento (unidades)</label>
+              <input type="number" id="rendimento" class="input" value="1" min="1" oninput="calcularMarkup()">
+            </div>
+            <div class="form-group">
+              <label>Mão de Obra (R$)</label>
+              <input type="number" id="mao-obra" class="input" value="0" min="0" step="0.01" oninput="calcularMarkup()">
+            </div>
+          </div>
+          <button class="btn-primary full-width" onclick="calcularMarkup()">Calcular Preço</button>
+        </div>
+
+        <div class="card calc-resultado" id="resultado-calc">
+          <div class="resultado-placeholder">
+            <span>🧮</span>
+            <p>Selecione uma receita e clique em Calcular</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GASTOS FIXOS -->
+    <section id="page-gastos" class="page">
+      <div class="page-header">
+        <h1>Gastos Fixos</h1>
+        <button class="btn-primary" onclick="abrirModalGasto()">+ Novo Gasto</button>
+      </div>
+      <div class="gastos-summary" id="gastos-summary"></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>Descrição</th><th>Categoria</th><th>Valor (R$)</th><th>Recorrência</th><th>Ações</th></tr></thead>
+          <tbody id="tbody-gastos"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- HISTÓRICO -->
+    <section id="page-historico" class="page">
+      <div class="page-header">
+        <h1>Histórico de Cálculos</h1>
+        <button class="btn-danger-sm" onclick="limparHistorico()">🗑 Limpar tudo</button>
+      </div>
+      <div class="search-bar">
+        <input type="text" id="busca-historico" placeholder="🔍 Buscar no histórico..." oninput="filtrarHistorico()">
+      </div>
+      <div id="historico-lista"></div>
+    </section>
+
+  </main>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="fecharModal()"></div>
+
+<!-- ===== MODALS ===== -->
+
+<!-- Modal Ingrediente -->
+<div class="modal" id="modal-ingrediente">
+  <div class="modal-header">
+    <h2 id="modal-ingrediente-title">Novo Ingrediente</h2>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <input type="hidden" id="ing-id">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nome do Ingrediente *</label>
+        <input type="text" id="ing-nome" class="input" placeholder="Ex: Farinha de trigo">
+      </div>
+      <div class="form-group">
+        <label>Unidade de Medida *</label>
+        <select id="ing-unidade" class="input">
+          <option value="kg">Quilograma (kg)</option>
+          <option value="g">Grama (g)</option>
+          <option value="l">Litro (l)</option>
+          <option value="ml">Mililitro (ml)</option>
+          <option value="un">Unidade (un)</option>
+          <option value="cx">Caixa (cx)</option>
+          <option value="pct">Pacote (pct)</option>
+          <option value="dz">Dúzia (dz)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantidade Comprada *</label>
+        <input type="number" id="ing-qtd" class="input" placeholder="Ex: 5" step="0.001" min="0">
+      </div>
+      <div class="form-group">
+        <label>Custo Total da Compra (R$) *</label>
+        <input type="number" id="ing-custo" class="input" placeholder="Ex: 12.50" step="0.01" min="0" oninput="calcCustoUnit()">
+      </div>
+      <div class="form-group">
+        <label>Custo por Unidade (R$)</label>
+        <input type="text" id="ing-custo-unit" class="input readonly" readonly placeholder="Calculado automaticamente">
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="ing-categoria" class="input">
+          <option value="base">Farinhas / Base</option>
+          <option value="laticinios">Laticínios</option>
+          <option value="acucares">Açúcares</option>
+          <option value="gorduras">Gorduras / Óleos</option>
+          <option value="ovos">Ovos</option>
+          <option value="fermentos">Fermentos</option>
+          <option value="coberturas">Coberturas / Recheios</option>
+          <option value="bebidas">Bebidas / Líquidos</option>
+          <option value="temperos">Temperos / Especiarias</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+    <button class="btn-primary" onclick="salvarIngrediente()">Salvar</button>
+  </div>
+</div>
+
+<!-- Modal Receita -->
+<div class="modal modal-lg" id="modal-receita">
+  <div class="modal-header">
+    <h2 id="modal-receita-title">Nova Receita</h2>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <input type="hidden" id="rec-id">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Nome da Receita *</label>
+        <input type="text" id="rec-nome" class="input" placeholder="Ex: Pão Francês">
+      </div>
+      <div class="form-group">
+        <label>Rendimento (unidades)</label>
+        <input type="number" id="rec-rendimento" class="input" value="1" min="1">
+      </div>
+      <div class="form-group">
+        <label>Tempo de Preparo (min)</label>
+        <input type="number" id="rec-tempo" class="input" value="60" min="0">
+      </div>
+      <div class="form-group full">
+        <label>Categoria</label>
+        <select id="rec-categoria" class="input">
+          <option value="paes">Pães</option>
+          <option value="bolos">Bolos</option>
+          <option value="doces">Doces / Confeitaria</option>
+          <option value="salgados">Salgados</option>
+          <option value="biscoitos">Biscoitos / Cookies</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="section-divider">
+      <span>Ingredientes da Receita</span>
+    </div>
+
+    <div id="ing-receita-lista"></div>
+    <button class="btn-secondary full-width" onclick="adicionarLinhaIngrediente()">+ Adicionar Ingrediente</button>
+
+    <div class="custo-receita-box" id="custo-receita-box">
+      <span>Custo total estimado:</span>
+      <strong id="custo-receita-total">R$ 0,00</strong>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+    <button class="btn-primary" onclick="salvarReceita()">Salvar Receita</button>
+  </div>
+</div>
+
+<!-- Modal Gasto Fixo -->
+<div class="modal" id="modal-gasto">
+  <div class="modal-header">
+    <h2 id="modal-gasto-title">Novo Gasto Fixo</h2>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <input type="hidden" id="gasto-id">
+    <div class="form-grid">
+      <div class="form-group full">
+        <label>Descrição *</label>
+        <input type="text" id="gasto-desc" class="input" placeholder="Ex: Aluguel">
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="gasto-cat" class="input">
+          <option value="aluguel">Aluguel</option>
+          <option value="energia">Energia Elétrica</option>
+          <option value="agua">Água</option>
+          <option value="gas">Gás</option>
+          <option value="funcionarios">Funcionários</option>
+          <option value="internet">Internet / Telefone</option>
+          <option value="manutencao">Manutenção</option>
+          <option value="impostos">Impostos / Taxas</option>
+          <option value="outros">Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Valor (R$) *</label>
+        <input type="number" id="gasto-valor" class="input" placeholder="Ex: 1500.00" step="0.01" min="0">
+      </div>
+      <div class="form-group">
+        <label>Recorrência</label>
+        <select id="gasto-rec" class="input">
+          <option value="mensal">Mensal</option>
+          <option value="semanal">Semanal</option>
+          <option value="anual">Anual</option>
+          <option value="unico">Único</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
+    <button class="btn-primary" onclick="salvarGasto()">Salvar</button>
+  </div>
+</div>
+
+<!-- Modal IA -->
+<div class="modal modal-ia" id="modal-ia">
+  <div class="modal-header">
+    <h2>✨ Sugestão por IA</h2>
+    <button class="modal-close" onclick="fecharModal()">✕</button>
+  </div>
+  <div class="modal-body">
+    <p class="ia-intro">Descreva o que precisa e a IA irá sugerir precificação, receita ou estratégia de markup para sua padaria.</p>
+    <div class="ia-quick-btns">
+      <button onclick="setIAPrompt('Sugira um markup adequado para pães artesanais considerando os custos de uma padaria pequena.')">💡 Markup pães</button>
+      <button onclick="setIAPrompt('Quais gastos fixos devo considerar em uma padaria pequena para calcular o ponto de equilíbrio?')">📌 Gastos fixos</button>
+      <button onclick="setIAPrompt('Como calcular o preço de venda ideal de um bolo considerando ingredientes, tempo e margem de lucro?')">🎂 Precificar bolo</button>
+    </div>
+    <textarea id="ia-prompt" class="input ia-textarea" placeholder="Ex: Qual markup devo usar para croissants artesanais?"></textarea>
+    <button class="btn-primary full-width" onclick="consultarIA()" id="btn-ia-send">Perguntar à IA ✨</button>
+    <div id="ia-resposta" class="ia-resposta" style="display:none"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
