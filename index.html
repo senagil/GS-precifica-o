@@ -1,377 +1,2044 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#1a0a00">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="GS Precificação">
-<meta name="description" content="Sistema profissional de precificação para padaria">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>GS Gestão de Precificação</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PrecificaPro — Sistema de Precificação & Gestão Financeira</title>
+  
+  <!-- Importação da fonte Inter do Google Fonts para visual SaaS moderno e legível -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- =========================================================================
+       ESTILOS CSS (CSS3 + Variáveis + Mobile-First + Layout SaaS)
+       ========================================================================= -->
+  <style>
+    /* Variáveis globais de cores, sombras, bordas e tipografia */
+    :root {
+      --primary: #1e3a8a;         /* Azul-marinho institucional */
+      --primary-hover: #1e40af;
+      --primary-light: #eff6ff;
+      --accent: #4f46e5;          /* Índigo moderno para destaques */
+      --success: #059669;         /* Verde esmeralda para lucros e sucesso */
+      --success-bg: #ecfdf5;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      
+      --bg-body: #f8fafc;         /* Fundo cinza claro suave */
+      --bg-card: #ffffff;         /* Fundo branco para cartões */
+      --text-main: #0f172a;       /* Texto escuro principal */
+      --text-muted: #64748b;      /* Texto secundário / legendas */
+      --border: #e2e8f0;          /* Borda sutil */
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      
+      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Reset básico e configuração de fonte */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 4rem;
+    }
+
+    /* Cabeçalho Superior (Header) */
+    .app-header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #ffffff;
+      padding: 1.25rem 1rem;
+      box-shadow: var(--shadow-md);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-icon {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 0.5rem;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand span {
+      font-size: 0.75rem;
+      opacity: 0.85;
+      display: block;
+      font-weight: 400;
+    }
+
+    /* Barra de Navegação por Abas (Tabs) */
+    .nav-tabs {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 68px;
+      z-index: 90;
+      overflow-x: auto; /* Permite rolagem horizontal suave no celular */
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      padding: 0 1rem;
+      gap: 0.35rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 1rem 1rem;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .badge-count {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-size: 0.72rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    /* Container Principal */
+    .main-container {
+      max-width: 1200px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    /* Controle de visibilidade das seções (módulos) */
+    .module-section {
+      display: none;
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    .module-section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cabeçalho de cada módulo */
+    .section-header {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+
+    .section-header h2 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .section-header p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    /* Grid Responsivo de 2 Colunas (Formulário à esquerda, Resultado à direita) */
+    .grid-2-col {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (min-width: 900px) {
+      .grid-2-col {
+        grid-template-columns: 1.35fr 1fr;
+        align-items: start;
+      }
+    }
+
+    /* Cartões (Cards) */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    /* Formulários e Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 600px) {
+      .form-grid.cols-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid.cols-3 {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .form-group small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-main);
+      background-color: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+
+    /* Checkbox estilizado para incluir gastos fixos */
+    .checkbox-box {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: var(--warning-bg);
+      border: 1px solid #fde68a;
+      padding: 0.75rem 1rem;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: #92400e;
+      font-weight: 500;
+    }
+
+    .checkbox-box input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Botões */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.65rem 1.15rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #ffffff;
+    }
+    .btn-success:hover {
+      background-color: #047857;
+    }
+
+    .btn-outline {
+      background-color: #ffffff;
+      border-color: var(--border);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      background-color: var(--bg-body);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 0.4rem 0.6rem;
+    }
+    .btn-danger-ghost:hover {
+      background: var(--danger-bg);
+    }
+
+    .btn-edit-ghost {
+      background: transparent;
+      color: var(--primary);
+      padding: 0.4rem 0.6rem;
+    }
+    .btn-edit-ghost:hover {
+      background: var(--primary-light);
+    }
+
+    .btn-block {
+      width: 100%;
+    }
+
+    /* Painel de Resultados Financeiros (Destaque) */
+    .result-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid #e2e8f0;
+      position: sticky;
+      top: 135px;
+    }
+
+    .price-highlight-box {
+      background: var(--success-bg);
+      border: 1px solid #a7f3d0;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      text-align: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .price-highlight-box .label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .price-highlight-box .value {
+      font-size: 2.15rem;
+      font-weight: 800;
+      color: #065f46;
+      margin: 0.25rem 0;
+      letter-spacing: -0.02em;
+    }
+
+    .price-highlight-box .sub-value {
+      font-size: 0.85rem;
+      color: #047857;
+      font-weight: 500;
+    }
+
+    /* Caixa de Resumo dos Gastos Fixos */
+    .fixed-cost-banner {
+      background: var(--primary-light);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    /* Linhas de métricas detalhadas */
+    .metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.9rem;
+    }
+
+    .metric-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .metric-item span:first-child {
+      color: var(--text-muted);
+    }
+
+    .metric-item strong {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .metric-item strong.profit-text {
+      color: var(--success);
+    }
+
+    .metric-item strong.warning-text {
+      color: var(--warning);
+    }
+
+    /* Tabelas Responsivas */
+    .table-wrapper {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.88rem;
+    }
+
+    th {
+      background-color: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background-color: #f8fafc;
+    }
+
+    /* Tags e Badges */
+    .tag {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .tag-blue {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .tag-green {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .tag-amber {
+      background: var(--warning-bg);
+      color: var(--warning);
+    }
+
+    /* Barra de Busca e Ações */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    /* Lista dinâmica de ingredientes da receita */
+    .recipe-ing-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr auto;
+      gap: 0.5rem;
+      align-items: center;
+      background: #f8fafc;
+      padding: 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .recipe-ing-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .recipe-ing-row select {
+        grid-column: span 2;
+      }
+    }
+
+    /* Cards de Produtos Salvos (Catálogo) */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 640px) {
+      .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .product-card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+    }
+
+    .product-card-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--success);
+      margin: 0.5rem 0;
+    }
+
+    .product-card-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+
+    .product-card-actions {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    /* Notificação Flutuante (Toast) */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: #0f172a;
+      color: #ffffff;
+      padding: 0.85rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      z-index: 999;
+      opacity: 0;
+      transform: translateY(15px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Estado vazio */
+    .empty-state {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-muted);
+    }
+
+    /* Estilos específicos para Impressão */
+    @media print {
+      .app-header, .nav-tabs, .no-print, .product-card-actions {
+        display: none !important;
+      }
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .card, .product-card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+    }
+  </style>
 </head>
 <body>
-<div id="app">
 
-  <!-- SIDEBAR -->
-  <nav class="sidebar" id="sidebar">
-    <div class="sidebar-logo">
-      <div class="logo-icon">🥐</div>
-      <div class="logo-text">
-        <span class="logo-title">GS</span>
-        <span class="logo-sub">Gestão de Precificação</span>
+  <!-- =========================================================================
+       CABEÇALHO DA APLICAÇÃO
+       ========================================================================= -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="brand-icon">
+          <!-- Ícone SVG de Calculadora / Finanças -->
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+            <line x1="8" y1="6" x2="16" y2="6"></line>
+            <line x1="16" y1="14" x2="16" y2="18"></line>
+            <path d="M16 10h.01"></path>
+            <path d="M12 10h.01"></path>
+            <path d="M8 10h.01"></path>
+            <path d="M12 14h.01"></path>
+            <path d="M8 14h.01"></path>
+            <path d="M12 18h.01"></path>
+            <path d="M8 18h.01"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>PrecificaPro ERP</h1>
+          <span>Gestão de Custos, Gastos Fixos, Fichas Técnicas & Margens</span>
+        </div>
+      </div>
+
+      <!-- Botão rápido para limpar dados de teste caso existam -->
+      <div class="no-print">
+        <button type="button" class="btn btn-outline" style="padding: 0.45rem 0.85rem; font-size: 0.8rem;" onclick="limparDadosDeTeste()">
+          Limpar Dados de Teste
+        </button>
       </div>
     </div>
-    <div class="nav-links">
-      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
-        <span class="nav-icon">📊</span><span>Dashboard</span>
-      </a>
-      <a class="nav-item" data-page="ingredientes" onclick="navigate('ingredientes')">
-        <span class="nav-icon">🧺</span><span>Ingredientes</span>
-      </a>
-      <a class="nav-item" data-page="receitas" onclick="navigate('receitas')">
-        <span class="nav-icon">📋</span><span>Receitas</span>
-      </a>
-      <a class="nav-item" data-page="precificacao" onclick="navigate('precificacao')">
-        <span class="nav-icon">💰</span><span>Precificação</span>
-      </a>
-      <a class="nav-item" data-page="gastos" onclick="navigate('gastos')">
-        <span class="nav-icon">📌</span><span>Gastos Fixos</span>
-      </a>
-      <a class="nav-item" data-page="historico" onclick="navigate('historico')">
-        <span class="nav-icon">🗂️</span><span>Histórico</span>
-      </a>
-    </div>
-    <div class="sidebar-footer">
-      <button class="btn-ia" onclick="openIA()">✨ Sugestão IA</button>
+  </header>
+
+  <!-- =========================================================================
+       MENU DE NAVEGAÇÃO (5 MÓDULOS PRINCIPAIS)
+       ========================================================================= -->
+  <nav class="nav-tabs" aria-label="Módulos do Sistema">
+    <div class="nav-container">
+      <button class="tab-btn active" data-tab="mod-gastos-fixos" onclick="mudarAba('mod-gastos-fixos', this)">
+        🏢 1. Gastos Fixos <span class="badge-count" id="badge-gastos-fixos">R$ 0</span>
+      </button>
+      <button class="tab-btn" data-tab="mod-revenda" onclick="mudarAba('mod-revenda', this)">
+        📦 2. Revenda
+      </button>
+      <button class="tab-btn" data-tab="mod-insumos" onclick="mudarAba('mod-insumos', this)">
+        🌾 3. Banco de Insumos <span class="badge-count" id="badge-insumos">0</span>
+      </button>
+      <button class="tab-btn" data-tab="mod-receitas" onclick="mudarAba('mod-receitas', this)">
+        🧁 4. Precificação de Receitas
+      </button>
+      <button class="tab-btn" data-tab="mod-catalogo" onclick="mudarAba('mod-catalogo', this)">
+        💼 5. Meus Produtos Salvos <span class="badge-count" id="badge-produtos">0</span>
+      </button>
     </div>
   </nav>
 
-  <!-- MOBILE HEADER -->
-  <header class="mobile-header">
-    <button class="hamburger" onclick="toggleSidebar()">☰</button>
-    <span class="mobile-title">GS Precificação</span>
-    <button class="btn-ia-sm" onclick="openIA()">✨</button>
-  </header>
+  <!-- =========================================================================
+       CONTEÚDO PRINCIPAL
+       ========================================================================= -->
+  <main class="main-container">
 
-  <!-- MAIN CONTENT -->
-  <main class="main-content" id="main">
-
-    <!-- DASHBOARD -->
-    <section id="page-dashboard" class="page active">
-      <div class="page-header">
-        <h1>Dashboard</h1>
-        <p class="page-sub">Visão geral</p>
-      </div>
-      <div class="stats-grid" id="stats-grid"></div>
-      <div class="dash-grid">
-        <div class="card">
-          <h3>⭐ Produtos Mais Lucrativos</h3>
-          <div id="top-produtos"></div>
-        </div>
-        <div class="card">
-          <h3>🔔 Alertas</h3>
-          <div id="alertas"></div>
+    <!-- =======================================================================
+         MÓDULO 1: GASTOS FIXOS MENSAIS (ÁGUA, LUZ, ALUGUEL, INTERNET, ETC.)
+         ======================================================================= -->
+    <section id="mod-gastos-fixos" class="module-section active">
+      <div class="section-header">
+        <div>
+          <h2>Gastos Fixos & Rateio Operacional</h2>
+          <p>Cadastre suas despesas mensais (Água, Luz, Aluguel, Internet, MEI) para diluir automaticamente no preço dos seus produtos.</p>
         </div>
       </div>
-    </section>
 
-    <!-- INGREDIENTES -->
-    <section id="page-ingredientes" class="page">
-      <div class="page-header">
-        <h1>Ingredientes</h1>
-        <button class="btn-primary" onclick="abrirModalIngrediente()">+ Novo Ingrediente</button>
+      <!-- Banner Resumo de Rateio -->
+      <div class="fixed-cost-banner">
+        <div>
+          <span style="font-size: 0.8rem; color: var(--primary); font-weight: 700; text-transform: uppercase;">Total de Gastos Fixos Mensais</span>
+          <div style="font-size: 1.65rem; font-weight: 800; color: var(--primary);" id="gf-total-mensal">R$ 0,00</div>
+        </div>
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Custo Fixo por Hora Trabalhada</span>
+          <div style="font-size: 1.35rem; font-weight: 700; color: var(--text-main);" id="gf-custo-hora">R$ 0,00 / hora</div>
+        </div>
+        <div>
+          <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;">Custo Fixo por Unidade (Estimativa)</span>
+          <div style="font-size: 1.35rem; font-weight: 700; color: var(--warning);" id="gf-custo-unidade">R$ 0,00 / un</div>
+        </div>
       </div>
-      <div class="search-bar">
-        <input type="text" id="busca-ingrediente" placeholder="🔍 Buscar ingrediente..." oninput="filtrarIngredientes()">
-      </div>
-      <div class="table-wrap">
-        <table class="table" id="tabela-ingredientes">
-          <thead><tr><th>Nome</th><th>Unidade</th><th>Qtd. Comprada</th><th>Custo Total</th><th>Custo/Unidade</th><th>Ações</th></tr></thead>
-          <tbody id="tbody-ingredientes"></tbody>
-        </table>
-      </div>
-    </section>
 
-    <!-- RECEITAS -->
-    <section id="page-receitas" class="page">
-      <div class="page-header">
-        <h1>Receitas</h1>
-        <button class="btn-primary" onclick="abrirModalReceita()">+ Nova Receita</button>
-      </div>
-      <div class="search-bar">
-        <input type="text" id="busca-receita" placeholder="🔍 Buscar receita..." oninput="filtrarReceitas()">
-      </div>
-      <div id="cards-receitas" class="receitas-grid"></div>
-    </section>
-
-    <!-- PRECIFICAÇÃO -->
-    <section id="page-precificacao" class="page">
-      <div class="page-header">
-        <h1>Calculadora de Markup</h1>
-        <p class="page-sub">Calcule o preço ideal com markup e gastos fixos</p>
-      </div>
-      <div class="calc-grid">
-        <div class="card calc-card">
-          <h3>📦 Selecionar Receita</h3>
-          <select id="sel-receita-calc" class="input" onchange="carregarReceitaCalc()">
-            <option value="">— Selecione uma receita —</option>
-          </select>
-          <div id="resumo-receita-calc" class="resumo-box" style="display:none"></div>
-
-          <h3 style="margin-top:1.5rem">⚙️ Parâmetros de Markup</h3>
-          <div class="form-grid">
-            <div class="form-group">
-              <label>Markup (%)</label>
-              <input type="number" id="markup-pct" class="input" value="30" min="0" max="999" oninput="calcularMarkup()">
-            </div>
-            <div class="form-group">
-              <label>Rateio Gastos Fixos (%)</label>
-              <input type="number" id="rateio-pct" class="input" value="10" min="0" max="100" oninput="calcularMarkup()">
-            </div>
-            <div class="form-group">
-              <label>Rendimento (unidades)</label>
-              <input type="number" id="rendimento" class="input" value="1" min="1" oninput="calcularMarkup()">
-            </div>
-            <div class="form-group">
-              <label>Mão de Obra (R$)</label>
-              <input type="number" id="mao-obra" class="input" value="0" min="0" step="0.01" oninput="calcularMarkup()">
+      <div class="grid-2-col">
+        <!-- Formulário de Cadastro de Despesa Fixa e Parâmetros de Rateio -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <!-- Parâmetros de Rateio -->
+          <div class="card">
+            <div class="card-title">Parâmetros de Rateio (Como dividir os gastos)</div>
+            <div class="form-grid cols-2">
+              <div class="form-group">
+                <label for="gf-horas-mes">Horas Trabalhadas no Mês</label>
+                <input type="number" id="gf-horas-mes" min="1" value="176" oninput="salvarConfigRateio()" />
+                <small>Ex: 8h/dia x 22 dias = 176 horas (usado nas Receitas)</small>
+              </div>
+              <div class="form-group">
+                <label for="gf-vendas-mes">Vendas Estimadas no Mês (Unidades)</label>
+                <input type="number" id="gf-vendas-mes" min="1" value="300" oninput="salvarConfigRateio()" />
+                <small>Qtd. média de itens vendidos/mês (usado na Revenda)</small>
+              </div>
             </div>
           </div>
-          <button class="btn-primary full-width" onclick="calcularMarkup()">Calcular Preço</button>
+
+          <!-- Adicionar Nova Despesa Fixa -->
+          <div class="card">
+            <div class="card-title">Adicionar Conta / Despesa Fixa Mensal</div>
+            <form id="form-gasto-fixo" onsubmit="adicionarGastoFixo(event)">
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="gf-nome">Descrição da Despesa *</label>
+                  <input type="text" id="gf-nome" placeholder="Ex: Energia Elétrica (Luz)" required />
+                </div>
+                <div class="form-group">
+                  <label for="gf-valor">Valor Mensal (R$) *</label>
+                  <input type="number" id="gf-valor" step="0.01" min="0.01" placeholder="0,00" required />
+                </div>
+              </div>
+              <div style="margin-top: 1rem;">
+                <button type="submit" class="btn btn-primary btn-block">
+                  ➕ Adicionar Gasto Fixo
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
 
-        <div class="card calc-resultado" id="resultado-calc">
-          <div class="resultado-placeholder">
-            <span>🧮</span>
-            <p>Selecione uma receita e clique em Calcular</p>
+        <!-- Tabela de Gastos Fixos Cadastrados -->
+        <div class="card">
+          <div class="card-title">Contas Fixas Mensais Cadastradas</div>
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Despesa</th>
+                  <th>Valor Mensal</th>
+                  <th>Peso (%)</th>
+                  <th style="text-align: right;">Ação</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-gastos-fixos-body">
+                <!-- Preenchido via JS -->
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- GASTOS FIXOS -->
-    <section id="page-gastos" class="page">
-      <div class="page-header">
-        <h1>Gastos Fixos</h1>
-        <button class="btn-primary" onclick="abrirModalGasto()">+ Novo Gasto</button>
+    <!-- =======================================================================
+         MÓDULO 2: PRECIFICAÇÃO DE REVENDA
+         ======================================================================= -->
+    <section id="mod-revenda" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Precificação de Revenda</h2>
+          <p>Calcule o preço ideal de venda para mercadorias compradas prontas considerando custos extras, gastos fixos e markup.</p>
+        </div>
       </div>
-      <div class="gastos-summary" id="gastos-summary"></div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>Descrição</th><th>Categoria</th><th>Valor (R$)</th><th>Recorrência</th><th>Ações</th></tr></thead>
-          <tbody id="tbody-gastos"></tbody>
-        </table>
+
+      <div class="grid-2-col">
+        <!-- Formulário de Entrada -->
+        <div class="card">
+          <div class="card-title">Dados da Mercadoria</div>
+          <form id="form-revenda" onsubmit="salvarProdutoRevenda(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="rev-nome">Nome do Produto *</label>
+                <input type="text" id="rev-nome" placeholder="Ex: Camiseta Algodão Premium" required oninput="calcularRevenda()" />
+              </div>
+
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="rev-custo">Preço de Custo (R$) *</label>
+                  <input type="number" id="rev-custo" step="0.01" min="0" placeholder="0,00" required oninput="calcularRevenda()" />
+                  <small>Valor pago ao fornecedor</small>
+                </div>
+
+                <div class="form-group">
+                  <label for="rev-extras">Custos Extras / Frete / Emb. (R$)</label>
+                  <input type="number" id="rev-extras" step="0.01" min="0" value="0" placeholder="0,00" oninput="calcularRevenda()" />
+                  <small>Frete unitário, sacola, etiqueta</small>
+                </div>
+              </div>
+
+              <!-- Opção para embutir o rateio de Gastos Fixos (Água, Luz, Aluguel) -->
+              <label class="checkbox-box">
+                <input type="checkbox" id="rev-incluir-fixos" checked onchange="calcularRevenda()" />
+                <span>Incluir rateio de Gastos Fixos (<strong id="rev-label-rateio-fixo">R$ 0,00</strong> por unidade vendida)</span>
+              </label>
+
+              <div class="form-group">
+                <label for="rev-markup">Markup Desejado (%) *</label>
+                <input type="number" id="rev-markup" step="0.1" min="0" value="100" required oninput="calcularRevenda()" />
+                <small>Percentual aplicado sobre o custo total (Ex: 100% dobra o custo)</small>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem; display: flex; gap: 0.75rem;">
+              <button type="submit" class="btn btn-primary btn-block">
+                💾 Salvar no Catálogo de Produtos
+              </button>
+              <button type="button" class="btn btn-outline" onclick="resetarFormRevenda()">
+                Limpar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Painel de Resultado em Tempo Real -->
+        <div class="card result-panel">
+          <div class="card-title">Resultado em Tempo Real</div>
+          
+          <div class="price-highlight-box">
+            <div class="label">Preço Final de Venda Sugerido</div>
+            <div class="value" id="rev-res-preco">R$ 0,00</div>
+            <div class="sub-value" id="rev-res-margem-badge">Margem de lucro real: 0,0%</div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-item">
+              <span>Custo Produto + Extras:</span>
+              <strong id="rev-res-custo-base">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Rateio Gastos Fixos (Água/Luz/Aluguel):</span>
+              <strong class="warning-text" id="rev-res-custo-fixo">R$ 0,00</strong>
+            </div>
+            <div class="metric-item" style="border-top: 1px solid var(--border); padding-top: 0.6rem;">
+              <span>Custo Total Unitário:</span>
+              <strong id="rev-res-custo-total">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Lucro Líquido por Unidade:</span>
+              <strong class="profit-text" id="rev-res-lucro">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Margem de Lucro Real (sobre venda):</span>
+              <strong id="rev-res-margem">0,00%</strong>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- HISTÓRICO -->
-    <section id="page-historico" class="page">
-      <div class="page-header">
-        <h1>Histórico de Cálculos</h1>
-        <button class="btn-danger-sm" onclick="limparHistorico()">🗑 Limpar tudo</button>
+    <!-- =======================================================================
+         MÓDULO 3: BANCO DE INSUMOS (INGREDIENTES E EMBALAGENS)
+         ======================================================================= -->
+    <section id="mod-insumos" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Banco de Insumos</h2>
+          <p>Cadastre matérias-primas compradas em embalagens fechadas para calcular o custo exato por grama, ml ou unidade.</p>
+        </div>
       </div>
-      <div class="search-bar">
-        <input type="text" id="busca-historico" placeholder="🔍 Buscar no histórico..." oninput="filtrarHistorico()">
+
+      <div class="grid-2-col">
+        <!-- Formulário de Cadastro / Edição de Insumo -->
+        <div class="card">
+          <div class="card-title" id="insumo-form-title">Cadastrar Novo Insumo</div>
+          <form id="form-insumo" onsubmit="salvarInsumo(event)">
+            <input type="hidden" id="ins-id" />
+            
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="ins-nome">Nome do Insumo *</label>
+                <input type="text" id="ins-nome" placeholder="Ex: Farinha de Trigo Tipo 1" required />
+              </div>
+
+              <div class="form-grid cols-2">
+                <div class="form-group">
+                  <label for="ins-qtd">Qtd. na Embalagem *</label>
+                  <input type="number" id="ins-qtd" step="0.001" min="0.001" placeholder="Ex: 1000 ou 1" required oninput="previewCustoInsumo()" />
+                </div>
+
+                <div class="form-group">
+                  <label for="ins-unidade">Unidade de Medida *</label>
+                  <select id="ins-unidade" onchange="previewCustoInsumo()">
+                    <option value="g">Gramas (g)</option>
+                    <option value="kg">Quilogramas (kg)</option>
+                    <option value="ml">Mililitros (ml)</option>
+                    <option value="L">Litros (L)</option>
+                    <option value="un">Unidade (un)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="ins-preco">Preço Pago na Embalagem (R$) *</label>
+                <input type="number" id="ins-preco" step="0.01" min="0.01" placeholder="Ex: 5,90" required oninput="previewCustoInsumo()" />
+              </div>
+
+              <!-- Preview instantâneo do custo unitário -->
+              <div style="background: var(--primary-light); padding: 0.75rem; border-radius: var(--radius-sm); font-size: 0.85rem; color: var(--primary);">
+                <strong>Custo Base Calculado:</strong> <span id="ins-preview-unitario">R$ 0,00 / un</span>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem;">
+              <button type="submit" class="btn btn-primary btn-block" id="btn-salvar-insumo">
+                ➕ Adicionar Insumo
+              </button>
+              <button type="button" class="btn btn-outline" id="btn-cancelar-insumo" style="display: none;" onclick="cancelarEdicaoInsumo()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Lista de Insumos Cadastrados -->
+        <div class="card">
+          <div class="card-title">Insumos Cadastrados</div>
+          
+          <div class="toolbar">
+            <input type="text" class="search-box" id="busca-insumo" placeholder="🔍 Buscar ingrediente..." oninput="renderizarTabelaInsumos()" />
+          </div>
+
+          <div class="table-wrapper">
+            <table>
+              <thead>
+                <tr>
+                  <th>Insumo</th>
+                  <th>Embalagem</th>
+                  <th>Custo Base</th>
+                  <th style="text-align: right;">Ações</th>
+                </tr>
+              </thead>
+              <tbody id="tabela-insumos-body">
+                <!-- Preenchido via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
-      <div id="historico-lista"></div>
+    </section>
+
+    <!-- =======================================================================
+         MÓDULO 4: PRECIFICAÇÃO DE RECEITAS (PRODUÇÃO PRÓPRIA)
+         ======================================================================= -->
+    <section id="mod-receitas" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Precificação de Receitas (Ficha Técnica)</h2>
+          <p>Monte sua receita com ingredientes do banco, inclua mão de obra, gastos fixos (água/luz/aluguel) e descubra o preço ideal.</p>
+        </div>
+      </div>
+
+      <div class="grid-2-col">
+        <!-- Formulário da Receita -->
+        <div class="card">
+          <form id="form-receita" onsubmit="salvarReceita(event)">
+            <!-- Bloco 1: Identificação e Rendimento -->
+            <div class="card-title">1. Identificação & Rendimento</div>
+            <div class="form-grid cols-2" style="margin-bottom: 1.5rem;">
+              <div class="form-group">
+                <label for="rec-nome">Nome da Receita / Produto *</label>
+                <input type="text" id="rec-nome" placeholder="Ex: Bolo de Cenoura Vulcão" required oninput="calcularReceita()" />
+              </div>
+              <div class="form-group">
+                <label for="rec-rendimento">Rendimento (Unidades/Fatias) *</label>
+                <input type="number" id="rec-rendimento" min="1" step="1" value="1" required oninput="calcularReceita()" />
+                <small>Quantas unidades essa receita produz</small>
+              </div>
+            </div>
+
+            <!-- Bloco 2: Ingredientes a Granel -->
+            <div class="card-title">
+              <span>2. Ingredientes Utilizados</span>
+              <button type="button" class="btn btn-outline" style="padding: 0.35rem 0.75rem; font-size: 0.8rem;" onclick="adicionarLinhaIngrediente()">
+                + Adicionar Ingrediente
+              </button>
+            </div>
+            
+            <div id="lista-ingredientes-receita" style="margin-bottom: 1.5rem;">
+              <!-- Linhas dinâmicas adicionadas via JS -->
+            </div>
+
+            <!-- Bloco 3: Mão de Obra, Gastos Fixos e Custos Variáveis -->
+            <div class="card-title">3. Mão de Obra, Gastos Fixos & Extras</div>
+            <div class="form-grid cols-2" style="margin-bottom: 1rem;">
+              <div class="form-group">
+                <label for="rec-valor-hora">Valor da Hora Trabalhada (R$)</label>
+                <input type="number" id="rec-valor-hora" step="0.01" min="0" value="25.00" oninput="calcularReceita()" />
+              </div>
+              <div class="form-group">
+                <label for="rec-tempo-min">Tempo de Produção (minutos)</label>
+                <input type="number" id="rec-tempo-min" step="1" min="0" value="45" oninput="calcularReceita()" />
+              </div>
+
+              <div class="form-group">
+                <label for="rec-indireto-valor">Outros Custos (Gás / Embalagem)</label>
+                <input type="number" id="rec-indireto-valor" step="0.01" min="0" value="10" oninput="calcularReceita()" />
+              </div>
+              <div class="form-group">
+                <label for="rec-indireto-tipo">Tipo de Outros Custos</label>
+                <select id="rec-indireto-tipo" onchange="calcularReceita()">
+                  <option value="percent">% sobre Ingredientes (Ex: 10%)</option>
+                  <option value="fixed">Valor Fixo em Reais (R$)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Checkbox para Rateio Proporcional ao Tempo de Produção dos Gastos Fixos -->
+            <label class="checkbox-box" style="margin-bottom: 1.5rem;">
+              <input type="checkbox" id="rec-incluir-fixos" checked onchange="calcularReceita()" />
+              <span>Ratear Gastos Fixos pelo tempo de produção (<strong id="rec-label-rateio-fixo">R$ 0,00</strong> nesta receita)</span>
+            </label>
+
+            <!-- Bloco 4: Markup -->
+            <div class="card-title">4. Margem & Fechamento</div>
+            <div class="form-group" style="margin-bottom: 1.5rem;">
+              <label for="rec-markup">Markup Desejado (%) *</label>
+              <input type="number" id="rec-markup" step="0.1" min="0" value="100" required oninput="calcularReceita()" />
+            </div>
+
+            <div style="display: flex; gap: 0.75rem;">
+              <button type="submit" class="btn btn-success btn-block">
+                💾 Salvar Receita Precificada
+              </button>
+              <button type="button" class="btn btn-outline" onclick="resetarFormReceita()">
+                Limpar
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Painel de Resumo Financeiro da Receita -->
+        <div class="card result-panel">
+          <div class="card-title">Resumo Financeiro da Receita</div>
+
+          <div class="price-highlight-box">
+            <div class="label">Preço Sugerido por Unidade</div>
+            <div class="value" id="rec-res-preco-un">R$ 0,00</div>
+            <div class="sub-value" id="rec-res-preco-total">Receita inteira: R$ 0,00</div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-item">
+              <span>Custo dos Ingredientes:</span>
+              <strong id="rec-res-custo-ing">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Custo de Mão de Obra:</span>
+              <strong id="rec-res-custo-mo">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Rateio Gastos Fixos (Água/Luz/Aluguel):</span>
+              <strong class="warning-text" id="rec-res-custo-fixo">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Outros Custos (Gás/Embalagem):</span>
+              <strong id="rec-res-custo-ind">R$ 0,00</strong>
+            </div>
+            <div class="metric-item" style="border-top: 1px solid var(--border); padding-top: 0.6rem;">
+              <span>Custo Total da Receita:</span>
+              <strong id="rec-res-custo-total">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Custo por Unidade Produzida:</span>
+              <strong id="rec-res-custo-un">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Lucro Líquido por Unidade:</span>
+              <strong class="profit-text" id="rec-res-lucro-un">R$ 0,00</strong>
+            </div>
+            <div class="metric-item">
+              <span>Lucro Total da Receita:</span>
+              <strong class="profit-text" id="rec-res-lucro-total">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         MÓDULO 5: MEUS PRODUTOS SALVOS, BACKUP E COMPARTILHAMENTO
+         ======================================================================= -->
+    <section id="mod-catalogo" class="module-section">
+      <div class="section-header">
+        <div>
+          <h2>Meus Produtos Salvos & Backup</h2>
+          <p>Gerencie seu catálogo precificado, compartilhe orçamentos no WhatsApp ou faça backup dos seus dados.</p>
+        </div>
+
+        <!-- Botões de Backup e Compartilhamento -->
+        <div class="no-print" style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <button type="button" class="btn btn-outline" onclick="copiarResumoWhatsApp()">
+            📱 Copiar Resumo WhatsApp
+          </button>
+          <button type="button" class="btn btn-outline" onclick="window.print()">
+            🖨️ Imprimir Tabela
+          </button>
+          <button type="button" class="btn btn-primary" onclick="exportarBackupJSON()">
+            ⬇️ Exportar Backup (.json)
+          </button>
+          <label class="btn btn-outline" style="cursor: pointer;">
+            ⬆️ Importar Backup
+            <input type="file" id="input-importar-json" accept=".json" style="display: none;" onchange="importarBackupJSON(event)" />
+          </label>
+        </div>
+      </div>
+
+      <!-- Filtro de Busca -->
+      <div class="toolbar no-print">
+        <input type="text" class="search-box" id="busca-catalogo" placeholder="🔍 Filtrar produtos salvos por nome ou categoria..." oninput="renderizarCatalogo()" />
+      </div>
+
+      <!-- Grid de Produtos Salvos -->
+      <div id="grid-produtos-salvos" class="catalog-grid">
+        <!-- Preenchido via JavaScript -->
+      </div>
     </section>
 
   </main>
-</div>
 
-<!-- OVERLAY -->
-<div class="overlay" id="overlay" onclick="fecharModal()"></div>
+  <!-- Toast de Notificação -->
+  <div id="toast" class="toast">Mensagem</div>
 
-<!-- ===== MODALS ===== -->
+  <!-- =========================================================================
+       LÓGICA JAVASCRIPT (ES6+, LocalStorage, Rateio de Gastos Fixos, Cálculos)
+       ========================================================================= -->
+  <script>
+    /**
+     * Formatador monetário padrão brasileiro (R$ 0,00)
+     */
+    const formatadorBRL = new Intl.NumberFormat('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
 
-<!-- Modal Ingrediente -->
-<div class="modal" id="modal-ingrediente">
-  <div class="modal-header">
-    <h2 id="modal-ingrediente-title">Novo Ingrediente</h2>
-    <button class="modal-close" onclick="fecharModal()">✕</button>
-  </div>
-  <div class="modal-body">
-    <input type="hidden" id="ing-id">
-    <div class="form-grid">
-      <div class="form-group full">
-        <label>Nome do Ingrediente *</label>
-        <input type="text" id="ing-nome" class="input" placeholder="Ex: Farinha de trigo">
-      </div>
-      <div class="form-group">
-        <label>Unidade de Medida *</label>
-        <select id="ing-unidade" class="input">
-          <option value="kg">Quilograma (kg)</option>
-          <option value="g">Grama (g)</option>
-          <option value="l">Litro (l)</option>
-          <option value="ml">Mililitro (ml)</option>
-          <option value="un">Unidade (un)</option>
-          <option value="cx">Caixa (cx)</option>
-          <option value="pct">Pacote (pct)</option>
-          <option value="dz">Dúzia (dz)</option>
+    /**
+     * Chaves utilizadas no localStorage do navegador
+     */
+    const STORAGE_KEYS = {
+      GASTOS_FIXOS: 'precificapro_gastos_fixos_v2',
+      CONFIG_RATEIO: 'precificapro_config_rateio_v2',
+      INSUMOS: 'precificapro_insumos_v2',
+      PRODUTOS: 'precificapro_produtos_v2',
+      INIT_FLAG: 'precificapro_initialized_v2'
+    };
+
+    /**
+     * Estado global em memória sincronizado com o localStorage
+     */
+    let estado = {
+      gastosFixos: [],
+      configRateio: {
+        horasMes: 176,
+        vendasMes: 300
+      },
+      insumos: [],
+      produtos: []
+    };
+
+    /* =========================================================================
+       1. INICIALIZAÇÃO E DADOS DE EXEMPLO
+       ========================================================================= */
+    document.addEventListener('DOMContentLoaded', () => {
+      carregarDadosDoStorage();
+      
+      // Preenche os inputs de configuração de rateio
+      document.getElementById('gf-horas-mes').value = estado.configRateio.horasMes;
+      document.getElementById('gf-vendas-mes').value = estado.configRateio.vendasMes;
+
+      renderizarTabelaGastosFixos();
+      renderizarTabelaInsumos();
+      renderizarCatalogo();
+      atualizarBadges();
+      
+      // Inicia a receita com uma linha de ingrediente vazia e calcula valores iniciais
+      adicionarLinhaIngrediente();
+      calcularRevenda();
+      calcularReceita();
+    });
+
+    /**
+     * Carrega dados salvos no localStorage ou popula com exemplos na primeira visita
+     */
+    function carregarDadosDoStorage() {
+      const jaInicializado = localStorage.getItem(STORAGE_KEYS.INIT_FLAG);
+
+      if (!jaInicializado) {
+        // Exemplos de Gastos Fixos Mensais (Água, Luz, Aluguel, Internet, MEI)
+        estado.gastosFixos = [
+          { id: 'gf-1', nome: 'Aluguel do Espaço / Ponto', valor: 850.00 },
+          { id: 'gf-2', nome: 'Energia Elétrica (Luz)', valor: 220.00 },
+          { id: 'gf-3', nome: 'Água e Saneamento', valor: 95.00 },
+          { id: 'gf-4', nome: 'Internet / Telefone', valor: 110.00 },
+          { id: 'gf-5', nome: 'Guia DAS MEI / Imposto Fixo', valor: 75.00 }
+        ];
+
+        estado.configRateio = { horasMes: 176, vendasMes: 300 };
+
+        // Exemplos de Insumos
+        estado.insumos = [
+          { id: 'ins-1', nome: 'Farinha de Trigo', qtd: 1, unidade: 'kg', preco: 5.50 },
+          { id: 'ins-2', nome: 'Açúcar Refinado', qtd: 1, unidade: 'kg', preco: 4.80 },
+          { id: 'ins-3', nome: 'Leite Integral', qtd: 1, unidade: 'L', preco: 5.20 },
+          { id: 'ins-4', nome: 'Ovos Brancos (Cartela 30un)', qtd: 30, unidade: 'un', preco: 21.00 },
+          { id: 'ins-5', nome: 'Chocolate em Pó 50%', qtd: 500, unidade: 'g', preco: 18.90 },
+          { id: 'ins-6', nome: 'Embalagem Boleira c/ Tampa', qtd: 10, unidade: 'un', preco: 15.00 }
+        ];
+
+        // Exemplos de Produtos Salvos
+        estado.produtos = [
+          {
+            id: 'prod-1',
+            tipo: 'Revenda',
+            nome: 'Garrafa Térmica Inox 500ml',
+            custoTotal: 37.00,
+            precoVenda: 74.00,
+            lucroUnitario: 37.00,
+            margemReal: 50.0,
+            detalhes: 'Base: R$ 32,50 + Fixos: R$ 4,50 | Markup: 100%'
+          },
+          {
+            id: 'prod-2',
+            tipo: 'Receita',
+            nome: 'Bolo de Chocolate Gourmet (Fatia)',
+            custoTotal: 4.77,
+            precoVenda: 9.54,
+            lucroUnitario: 4.77,
+            margemReal: 50.0,
+            detalhes: 'Rendimento: 10 fatias | Fixos rateados: R$ 5,74'
+          }
+        ];
+
+        salvarNoStorage();
+        localStorage.setItem(STORAGE_KEYS.INIT_FLAG, 'true');
+      } else {
+        const gfSalvos = localStorage.getItem(STORAGE_KEYS.GASTOS_FIXOS);
+        const cfgSalva = localStorage.getItem(STORAGE_KEYS.CONFIG_RATEIO);
+        const insSalvos = localStorage.getItem(STORAGE_KEYS.INSUMOS);
+        const prodSalvos = localStorage.getItem(STORAGE_KEYS.PRODUTOS);
+
+        estado.gastosFixos = gfSalvos ? JSON.parse(gfSalvos) : [];
+        estado.configRateio = cfgSalva ? JSON.parse(cfgSalva) : { horasMes: 176, vendasMes: 300 };
+        estado.insumos = insSalvos ? JSON.parse(insSalvos) : [];
+        estado.produtos = prodSalvos ? JSON.parse(prodSalvos) : [];
+      }
+    }
+
+    /**
+     * Persiste todo o estado atual no localStorage
+     */
+    function salvarNoStorage() {
+      localStorage.setItem(STORAGE_KEYS.GASTOS_FIXOS, JSON.stringify(estado.gastosFixos));
+      localStorage.setItem(STORAGE_KEYS.CONFIG_RATEIO, JSON.stringify(estado.configRateio));
+      localStorage.setItem(STORAGE_KEYS.INSUMOS, JSON.stringify(estado.insumos));
+      localStorage.setItem(STORAGE_KEYS.PRODUTOS, JSON.stringify(estado.produtos));
+      atualizarBadges();
+    }
+
+    /**
+     * Limpa todos os dados para começar do zero
+     */
+    function limparDadosDeTeste() {
+      if (confirm('Deseja apagar todos os gastos fixos, insumos e produtos salvos para começar com o banco limpo?')) {
+        estado.gastosFixos = [];
+        estado.insumos = [];
+        estado.produtos = [];
+        salvarNoStorage();
+        renderizarTabelaGastosFixos();
+        renderizarTabelaInsumos();
+        renderizarCatalogo();
+        atualizarSelectsDeIngredientes();
+        calcularRevenda();
+        calcularReceita();
+        mostrarToast('Banco de dados limpo com sucesso!');
+      }
+    }
+
+    /**
+     * Alterna entre as 5 abas do sistema
+     */
+    function mudarAba(idModulo, botaoClicado) {
+      document.querySelectorAll('.module-section').forEach(sec => sec.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+
+      document.getElementById(idModulo).classList.add('active');
+      botaoClicado.classList.add('active');
+
+      if (idModulo === 'mod-revenda') calcularRevenda();
+      if (idModulo === 'mod-receitas') {
+        atualizarSelectsDeIngredientes();
+        calcularReceita();
+      }
+    }
+
+    /**
+     * Atualiza os contadores numéricos nas abas
+     */
+    function atualizarBadges() {
+      const totalFixos = obterTotalGastosFixos();
+      document.getElementById('badge-gastos-fixos').textContent = formatadorBRL.format(totalFixos);
+      document.getElementById('badge-insumos').textContent = estado.insumos.length;
+      document.getElementById('badge-produtos').textContent = estado.produtos.length;
+    }
+
+    /**
+     * Exibe mensagem flutuante (Toast)
+     */
+    function mostrarToast(mensagem) {
+      const toast = document.getElementById('toast');
+      toast.textContent = mensagem;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    /* =========================================================================
+       2. MÓDULO 1: GASTOS FIXOS MENSAIS E CÁLCULO DE RATEIO
+       ========================================================================= */
+    function obterTotalGastosFixos() {
+      return estado.gastosFixos.reduce((acc, item) => acc + (parseFloat(item.valor) || 0), 0);
+    }
+
+    /**
+     * Retorna os valores de rateio calculados a partir do total de gastos fixos:
+     * - custoFixoPorHora: usado nas Receitas multiplicando pelo tempo de preparo
+     * - custoFixoPorUnidade: usado na Revenda dividindo pelas vendas estimadas no mês
+     */
+    function obterMetricasRateio() {
+      const totalMensal = obterTotalGastosFixos();
+      const horasMes = Math.max(1, parseFloat(estado.configRateio.horasMes) || 176);
+      const vendasMes = Math.max(1, parseFloat(estado.configRateio.vendasMes) || 300);
+
+      return {
+        totalMensal,
+        custoFixoPorHora: totalMensal / horasMes,
+        custoFixoPorUnidade: totalMensal / vendasMes
+      };
+    }
+
+    function salvarConfigRateio() {
+      estado.configRateio.horasMes = Math.max(1, parseFloat(document.getElementById('gf-horas-mes').value) || 1);
+      estado.configRateio.vendasMes = Math.max(1, parseFloat(document.getElementById('gf-vendas-mes').value) || 1);
+      salvarNoStorage();
+      atualizarPainelGastosFixos();
+      calcularRevenda();
+      calcularReceita();
+    }
+
+    function adicionarGastoFixo(event) {
+      event.preventDefault();
+      const nome = document.getElementById('gf-nome').value.trim();
+      const valor = parseFloat(document.getElementById('gf-valor').value);
+
+      if (!nome || isNaN(valor) || valor <= 0) return;
+
+      estado.gastosFixos.push({
+        id: 'gf-' + Date.now(),
+        nome,
+        valor
+      });
+
+      document.getElementById('form-gasto-fixo').reset();
+      salvarNoStorage();
+      renderizarTabelaGastosFixos();
+      calcularRevenda();
+      calcularReceita();
+      mostrarToast(`Despesa "${nome}" adicionada!`);
+    }
+
+    function excluirGastoFixo(id) {
+      if (confirm('Remover esta despesa fixa?')) {
+        estado.gastosFixos = estado.gastosFixos.filter(g => g.id !== id);
+        salvarNoStorage();
+        renderizarTabelaGastosFixos();
+        calcularRevenda();
+        calcularReceita();
+        mostrarToast('Despesa fixa removida.');
+      }
+    }
+
+    function atualizarPainelGastosFixos() {
+      const { totalMensal, custoFixoPorHora, custoFixoPorUnidade } = obterMetricasRateio();
+      document.getElementById('gf-total-mensal').textContent = formatadorBRL.format(totalMensal);
+      document.getElementById('gf-custo-hora').textContent = `${formatadorBRL.format(custoFixoPorHora)} / hora`;
+      document.getElementById('gf-custo-unidade').textContent = `${formatadorBRL.format(custoFixoPorUnidade)} / un`;
+    }
+
+    function renderizarTabelaGastosFixos() {
+      atualizarPainelGastosFixos();
+      const tbody = document.getElementById('tabela-gastos-fixos-body');
+      const total = obterTotalGastosFixos();
+
+      if (estado.gastosFixos.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">Nenhum gasto fixo cadastrado (água, luz, aluguel, etc.).</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = estado.gastosFixos.map(gf => {
+        const pesoPercent = total > 0 ? ((gf.valor / total) * 100).toFixed(1) : '0.0';
+        return `
+          <tr>
+            <td><strong>${gf.nome}</strong></td>
+            <td>${formatadorBRL.format(gf.valor)}</td>
+            <td><span class="tag tag-amber">${pesoPercent}%</span></td>
+            <td style="text-align: right;">
+              <button type="button" class="btn btn-danger-ghost" title="Excluir" onclick="excluirGastoFixo('${gf.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       3. CONVERSÃO INTELIGENTE DE UNIDADES DE MEDIDA
+       ========================================================================= */
+    function converterParaBase(quantidade, unidade) {
+      if (unidade === 'kg') return { qtdBase: quantidade * 1000, unidadeBase: 'g', familia: 'massa' };
+      if (unidade === 'g')  return { qtdBase: quantidade,        unidadeBase: 'g', familia: 'massa' };
+      if (unidade === 'L')  return { qtdBase: quantidade * 1000, unidadeBase: 'ml', familia: 'volume' };
+      if (unidade === 'ml') return { qtdBase: quantidade,        unidadeBase: 'ml', familia: 'volume' };
+      return { qtdBase: quantidade, unidadeBase: 'un', familia: 'unidade' };
+    }
+
+    function obterCustoBaseInsumo(insumo) {
+      const { qtdBase, unidadeBase, familia } = converterParaBase(insumo.qtd, insumo.unidade);
+      const custoPorBase = qtdBase > 0 ? (insumo.preco / qtdBase) : 0;
+      return { custoPorBase, unidadeBase, familia };
+    }
+
+    /* =========================================================================
+       4. MÓDULO 2: LÓGICA DE PRECIFICAÇÃO DE REVENDA
+       ========================================================================= */
+    function calcularRevenda() {
+      const custo = parseFloat(document.getElementById('rev-custo').value) || 0;
+      const extras = parseFloat(document.getElementById('rev-extras').value) || 0;
+      const markup = parseFloat(document.getElementById('rev-markup').value) || 0;
+      const incluirFixos = document.getElementById('rev-incluir-fixos').checked;
+
+      const { custoFixoPorUnidade } = obterMetricasRateio();
+      document.getElementById('rev-label-rateio-fixo').textContent = formatadorBRL.format(custoFixoPorUnidade);
+
+      const custoBase = custo + extras;
+      const rateioFixoAplicado = incluirFixos ? custoFixoPorUnidade : 0;
+      const custoTotal = custoBase + rateioFixoAplicado;
+
+      const precoVenda = custoTotal * (1 + markup / 100);
+      const lucroLiquido = precoVenda - custoTotal;
+      const margemReal = precoVenda > 0 ? (lucroLiquido / precoVenda) * 100 : 0;
+
+      // Atualiza o painel visual
+      document.getElementById('rev-res-preco').textContent = formatadorBRL.format(precoVenda);
+      document.getElementById('rev-res-custo-base').textContent = formatadorBRL.format(custoBase);
+      document.getElementById('rev-res-custo-fixo').textContent = formatadorBRL.format(rateioFixoAplicado);
+      document.getElementById('rev-res-custo-total').textContent = formatadorBRL.format(custoTotal);
+      document.getElementById('rev-res-lucro').textContent = formatadorBRL.format(lucroLiquido);
+      document.getElementById('rev-res-margem').textContent = `${margemReal.toFixed(2)}%`;
+      document.getElementById('rev-res-margem-badge').textContent = `Margem de lucro real: ${margemReal.toFixed(1)}%`;
+
+      return { custoBase, rateioFixoAplicado, markup, custoTotal, precoVenda, lucroLiquido, margemReal };
+    }
+
+    function salvarProdutoRevenda(event) {
+      event.preventDefault();
+      const nome = document.getElementById('rev-nome').value.trim();
+      if (!nome) return;
+
+      const calc = calcularRevenda();
+
+      const novoProduto = {
+        id: 'prod-' + Date.now(),
+        tipo: 'Revenda',
+        nome: nome,
+        custoTotal: calc.custoTotal,
+        precoVenda: calc.precoVenda,
+        lucroUnitario: calc.lucroLiquido,
+        margemReal: calc.margemReal,
+        detalhes: `Base: ${formatadorBRL.format(calc.custoBase)} + Fixos: ${formatadorBRL.format(calc.rateioFixoAplicado)} | Markup: ${calc.markup}%`
+      };
+
+      estado.produtos.unshift(novoProduto);
+      salvarNoStorage();
+      renderizarCatalogo();
+      mostrarToast(`"${nome}" salvo no catálogo!`);
+    }
+
+    function resetarFormRevenda() {
+      document.getElementById('form-revenda').reset();
+      calcularRevenda();
+    }
+
+    /* =========================================================================
+       5. MÓDULO 3: LÓGICA DO BANCO DE INSUMOS
+       ========================================================================= */
+    function previewCustoInsumo() {
+      const qtd = parseFloat(document.getElementById('ins-qtd').value) || 0;
+      const unidade = document.getElementById('ins-unidade').value;
+      const preco = parseFloat(document.getElementById('ins-preco').value) || 0;
+
+      if (qtd <= 0 || preco <= 0) {
+        document.getElementById('ins-preview-unitario').textContent = 'R$ 0,00 / un';
+        return;
+      }
+
+      const { custoPorBase, unidadeBase } = obterCustoBaseInsumo({ qtd, unidade, preco });
+      const valorFormatado = custoPorBase < 0.05 
+        ? `R$ ${custoPorBase.toFixed(4).replace('.', ',')}` 
+        : formatadorBRL.format(custoPorBase);
+
+      document.getElementById('ins-preview-unitario').textContent = `${valorFormatado} por 1${unidadeBase}`;
+    }
+
+    function salvarInsumo(event) {
+      event.preventDefault();
+      const idExistente = document.getElementById('ins-id').value;
+      const nome = document.getElementById('ins-nome').value.trim();
+      const qtd = parseFloat(document.getElementById('ins-qtd').value);
+      const unidade = document.getElementById('ins-unidade').value;
+      const preco = parseFloat(document.getElementById('ins-preco').value);
+
+      if (!nome || qtd <= 0 || preco <= 0) return;
+
+      if (idExistente) {
+        const index = estado.insumos.findIndex(i => i.id === idExistente);
+        if (index !== -1) {
+          estado.insumos[index] = { id: idExistente, nome, qtd, unidade, preco };
+          mostrarToast(`Insumo "${nome}" atualizado!`);
+        }
+      } else {
+        estado.insumos.unshift({
+          id: 'ins-' + Date.now(),
+          nome,
+          qtd,
+          unidade,
+          preco
+        });
+        mostrarToast(`Insumo "${nome}" cadastrado!`);
+      }
+
+      salvarNoStorage();
+      cancelarEdicaoInsumo();
+      renderizarTabelaInsumos();
+      atualizarSelectsDeIngredientes();
+      calcularReceita();
+    }
+
+    function editarInsumo(id) {
+      const insumo = estado.insumos.find(i => i.id === id);
+      if (!insumo) return;
+
+      document.getElementById('ins-id').value = insumo.id;
+      document.getElementById('ins-nome').value = insumo.nome;
+      document.getElementById('ins-qtd').value = insumo.qtd;
+      document.getElementById('ins-unidade').value = insumo.unidade;
+      document.getElementById('ins-preco').value = insumo.preco;
+
+      document.getElementById('insumo-form-title').textContent = 'Editar Insumo';
+      document.getElementById('btn-salvar-insumo').textContent = '💾 Salvar Alterações';
+      document.getElementById('btn-cancelar-insumo').style.display = 'inline-flex';
+      previewCustoInsumo();
+    }
+
+    function cancelarEdicaoInsumo() {
+      document.getElementById('form-insumo').reset();
+      document.getElementById('ins-id').value = '';
+      document.getElementById('insumo-form-title').textContent = 'Cadastrar Novo Insumo';
+      document.getElementById('btn-salvar-insumo').textContent = '➕ Adicionar Insumo';
+      document.getElementById('btn-cancelar-insumo').style.display = 'none';
+      previewCustoInsumo();
+    }
+
+    function excluirInsumo(id) {
+      if (confirm('Tem certeza que deseja excluir este insumo?')) {
+        estado.insumos = estado.insumos.filter(i => i.id !== id);
+        salvarNoStorage();
+        renderizarTabelaInsumos();
+        atualizarSelectsDeIngredientes();
+        calcularReceita();
+        mostrarToast('Insumo excluído.');
+      }
+    }
+
+    function renderizarTabelaInsumos() {
+      const tbody = document.getElementById('tabela-insumos-body');
+      const termo = document.getElementById('busca-insumo').value.toLowerCase().trim();
+
+      const filtrados = estado.insumos.filter(i => i.nome.toLowerCase().includes(termo));
+
+      if (filtrados.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="empty-state">Nenhum insumo encontrado.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtrados.map(ins => {
+        const { custoPorBase, unidadeBase } = obterCustoBaseInsumo(ins);
+        const custoBaseFormatado = custoPorBase < 0.05
+          ? `R$ ${custoPorBase.toFixed(4).replace('.', ',')}/${unidadeBase}`
+          : `${formatadorBRL.format(custoPorBase)}/${unidadeBase}`;
+
+        return `
+          <tr>
+            <td><strong>${ins.nome}</strong></td>
+            <td>${ins.qtd} ${ins.unidade} (${formatadorBRL.format(ins.preco)})</td>
+            <td><span class="tag tag-blue">${custoBaseFormatado}</span></td>
+            <td style="text-align: right; white-space: nowrap;">
+              <button type="button" class="btn btn-edit-ghost" title="Editar" onclick="editarInsumo('${ins.id}')">✏️</button>
+              <button type="button" class="btn btn-danger-ghost" title="Excluir" onclick="excluirInsumo('${ins.id}')">🗑️</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* =========================================================================
+       6. MÓDULO 4: LÓGICA DE PRECIFICAÇÃO DE RECEITAS
+       ========================================================================= */
+    function adicionarLinhaIngrediente() {
+      const container = document.getElementById('lista-ingredientes-receita');
+      const row = document.createElement('div');
+      row.className = 'recipe-ing-row';
+
+      row.innerHTML = `
+        <select class="ing-select" onchange="aoSelecionarIngrediente(this)">
+          ${gerarOptionsInsumos()}
         </select>
-      </div>
-      <div class="form-group">
-        <label>Quantidade Comprada *</label>
-        <input type="number" id="ing-qtd" class="input" placeholder="Ex: 5" step="0.001" min="0">
-      </div>
-      <div class="form-group">
-        <label>Custo Total da Compra (R$) *</label>
-        <input type="number" id="ing-custo" class="input" placeholder="Ex: 12.50" step="0.01" min="0" oninput="calcCustoUnit()">
-      </div>
-      <div class="form-group">
-        <label>Custo por Unidade (R$)</label>
-        <input type="text" id="ing-custo-unit" class="input readonly" readonly placeholder="Calculado automaticamente">
-      </div>
-      <div class="form-group">
-        <label>Categoria</label>
-        <select id="ing-categoria" class="input">
-          <option value="base">Farinhas / Base</option>
-          <option value="laticinios">Laticínios</option>
-          <option value="acucares">Açúcares</option>
-          <option value="gorduras">Gorduras / Óleos</option>
-          <option value="ovos">Ovos</option>
-          <option value="fermentos">Fermentos</option>
-          <option value="coberturas">Coberturas / Recheios</option>
-          <option value="bebidas">Bebidas / Líquidos</option>
-          <option value="temperos">Temperos / Especiarias</option>
-          <option value="outros">Outros</option>
+        <input type="number" class="ing-qtd" step="0.01" min="0" placeholder="Qtd." oninput="calcularReceita()" />
+        <select class="ing-unidade" onchange="calcularReceita()">
+          <option value="g">g</option>
+          <option value="kg">kg</option>
+          <option value="ml">ml</option>
+          <option value="L">L</option>
+          <option value="un">un</option>
         </select>
-      </div>
-    </div>
-  </div>
-  <div class="modal-footer">
-    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
-    <button class="btn-primary" onclick="salvarIngrediente()">Salvar</button>
-  </div>
-</div>
+        <button type="button" class="btn btn-danger-ghost" title="Remover" onclick="removerLinhaIngrediente(this)">✕</button>
+      `;
 
-<!-- Modal Receita -->
-<div class="modal modal-lg" id="modal-receita">
-  <div class="modal-header">
-    <h2 id="modal-receita-title">Nova Receita</h2>
-    <button class="modal-close" onclick="fecharModal()">✕</button>
-  </div>
-  <div class="modal-body">
-    <input type="hidden" id="rec-id">
-    <div class="form-grid">
-      <div class="form-group full">
-        <label>Nome da Receita *</label>
-        <input type="text" id="rec-nome" class="input" placeholder="Ex: Pão Francês">
-      </div>
-      <div class="form-group">
-        <label>Rendimento (unidades)</label>
-        <input type="number" id="rec-rendimento" class="input" value="1" min="1">
-      </div>
-      <div class="form-group">
-        <label>Tempo de Preparo (min)</label>
-        <input type="number" id="rec-tempo" class="input" value="60" min="0">
-      </div>
-      <div class="form-group full">
-        <label>Categoria</label>
-        <select id="rec-categoria" class="input">
-          <option value="paes">Pães</option>
-          <option value="bolos">Bolos</option>
-          <option value="doces">Doces / Confeitaria</option>
-          <option value="salgados">Salgados</option>
-          <option value="biscoitos">Biscoitos / Cookies</option>
-          <option value="outros">Outros</option>
-        </select>
-      </div>
-    </div>
+      container.appendChild(row);
+    }
 
-    <div class="section-divider">
-      <span>Ingredientes da Receita</span>
-    </div>
+    function removerLinhaIngrediente(btn) {
+      btn.closest('.recipe-ing-row').remove();
+      calcularReceita();
+    }
 
-    <div id="ing-receita-lista"></div>
-    <button class="btn-secondary full-width" onclick="adicionarLinhaIngrediente()">+ Adicionar Ingrediente</button>
+    function gerarOptionsInsumos(idSelecionado = '') {
+      if (estado.insumos.length === 0) {
+        return `<option value="">-- Cadastre insumos na Aba 3 --</option>`;
+      }
+      let html = `<option value="">Selecione um insumo...</option>`;
+      estado.insumos.forEach(ins => {
+        const selected = ins.id === idSelecionado ? 'selected' : '';
+        html += `<option value="${ins.id}" ${selected}>${ins.nome} (${formatadorBRL.format(ins.preco)} / ${ins.qtd}${ins.unidade})</option>`;
+      });
+      return html;
+    }
 
-    <div class="custo-receita-box" id="custo-receita-box">
-      <span>Custo total estimado:</span>
-      <strong id="custo-receita-total">R$ 0,00</strong>
-    </div>
-  </div>
-  <div class="modal-footer">
-    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
-    <button class="btn-primary" onclick="salvarReceita()">Salvar Receita</button>
-  </div>
-</div>
+    function atualizarSelectsDeIngredientes() {
+      document.querySelectorAll('.ing-select').forEach(select => {
+        const valorAtual = select.value;
+        select.innerHTML = gerarOptionsInsumos(valorAtual);
+      });
+    }
 
-<!-- Modal Gasto Fixo -->
-<div class="modal" id="modal-gasto">
-  <div class="modal-header">
-    <h2 id="modal-gasto-title">Novo Gasto Fixo</h2>
-    <button class="modal-close" onclick="fecharModal()">✕</button>
-  </div>
-  <div class="modal-body">
-    <input type="hidden" id="gasto-id">
-    <div class="form-grid">
-      <div class="form-group full">
-        <label>Descrição *</label>
-        <input type="text" id="gasto-desc" class="input" placeholder="Ex: Aluguel">
-      </div>
-      <div class="form-group">
-        <label>Categoria</label>
-        <select id="gasto-cat" class="input">
-          <option value="aluguel">Aluguel</option>
-          <option value="energia">Energia Elétrica</option>
-          <option value="agua">Água</option>
-          <option value="gas">Gás</option>
-          <option value="funcionarios">Funcionários</option>
-          <option value="internet">Internet / Telefone</option>
-          <option value="manutencao">Manutenção</option>
-          <option value="impostos">Impostos / Taxas</option>
-          <option value="outros">Outros</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Valor (R$) *</label>
-        <input type="number" id="gasto-valor" class="input" placeholder="Ex: 1500.00" step="0.01" min="0">
-      </div>
-      <div class="form-group">
-        <label>Recorrência</label>
-        <select id="gasto-rec" class="input">
-          <option value="mensal">Mensal</option>
-          <option value="semanal">Semanal</option>
-          <option value="anual">Anual</option>
-          <option value="unico">Único</option>
-        </select>
-      </div>
-    </div>
-  </div>
-  <div class="modal-footer">
-    <button class="btn-secondary" onclick="fecharModal()">Cancelar</button>
-    <button class="btn-primary" onclick="salvarGasto()">Salvar</button>
-  </div>
-</div>
+    function aoSelecionarIngrediente(selectElement) {
+      const insumoId = selectElement.value;
+      const insumo = estado.insumos.find(i => i.id === insumoId);
+      if (insumo) {
+        const row = selectElement.closest('.recipe-ing-row');
+        const selectUnidade = row.querySelector('.ing-unidade');
+        if (insumo.unidade === 'kg' || insumo.unidade === 'g') selectUnidade.value = 'g';
+        else if (insumo.unidade === 'L' || insumo.unidade === 'ml') selectUnidade.value = 'ml';
+        else selectUnidade.value = 'un';
+      }
+      calcularReceita();
+    }
 
-<!-- Modal IA -->
-<div class="modal modal-ia" id="modal-ia">
-  <div class="modal-header">
-    <h2>✨ Sugestão por IA</h2>
-    <button class="modal-close" onclick="fecharModal()">✕</button>
-  </div>
-  <div class="modal-body">
-    <p class="ia-intro">Descreva o que precisa e a IA irá sugerir precificação, receita ou estratégia de markup para sua padaria.</p>
-    <div class="ia-quick-btns">
-      <button onclick="setIAPrompt('Sugira um markup adequado para pães artesanais considerando os custos de uma padaria pequena.')">💡 Markup pães</button>
-      <button onclick="setIAPrompt('Quais gastos fixos devo considerar em uma padaria pequena para calcular o ponto de equilíbrio?')">📌 Gastos fixos</button>
-      <button onclick="setIAPrompt('Como calcular o preço de venda ideal de um bolo considerando ingredientes, tempo e margem de lucro?')">🎂 Precificar bolo</button>
-    </div>
-    <textarea id="ia-prompt" class="input ia-textarea" placeholder="Ex: Qual markup devo usar para croissants artesanais?"></textarea>
-    <button class="btn-primary full-width" onclick="consultarIA()" id="btn-ia-send">Perguntar à IA ✨</button>
-    <div id="ia-resposta" class="ia-resposta" style="display:none"></div>
-  </div>
-</div>
+    /**
+     * Calcula todos os custos (ingredientes + mão de obra + rateio de gastos fixos + extras)
+     */
+    function calcularReceita() {
+      const rendimento = Math.max(1, parseInt(document.getElementById('rec-rendimento').value) || 1);
+      const valorHora = parseFloat(document.getElementById('rec-valor-hora').value) || 0;
+      const tempoMin = parseFloat(document.getElementById('rec-tempo-min').value) || 0;
+      const indiretoVal = parseFloat(document.getElementById('rec-indireto-valor').value) || 0;
+      const indiretoTipo = document.getElementById('rec-indireto-tipo').value;
+      const incluirFixos = document.getElementById('rec-incluir-fixos').checked;
+      const markup = parseFloat(document.getElementById('rec-markup').value) || 0;
 
-<!-- Toast -->
-<div id="toast" class="toast"></div>
+      // 1. Soma do custo de todos os ingredientes adicionados
+      let custoIngredientes = 0;
+      document.querySelectorAll('.recipe-ing-row').forEach(row => {
+        const insumoId = row.querySelector('.ing-select').value;
+        const qtdUsada = parseFloat(row.querySelector('.ing-qtd').value) || 0;
+        const unidadeUsada = row.querySelector('.ing-unidade').value;
 
-<script src="app.js"></script>
+        const insumo = estado.insumos.find(i => i.id === insumoId);
+        if (insumo && qtdUsada > 0) {
+          const { custoPorBase } = obterCustoBaseInsumo(insumo);
+          const { qtdBase } = converterParaBase(qtdUsada, unidadeUsada);
+          custoIngredientes += custoPorBase * qtdBase;
+        }
+      });
+
+      // 2. Custo de Mão de Obra
+      const custoMaoDeObra = (valorHora / 60) * tempoMin;
+
+      // 3. Rateio Proporcional dos Gastos Fixos (Água, Luz, Aluguel) pelo tempo usado na receita
+      const { custoFixoPorHora } = obterMetricasRateio();
+      const rateioFixoCalculado = (custoFixoPorHora / 60) * tempoMin;
+      document.getElementById('rec-label-rateio-fixo').textContent = formatadorBRL.format(rateioFixoCalculado);
+      const custoFixoAplicado = incluirFixos ? rateioFixoCalculado : 0;
+
+      // 4. Outros Custos Variáveis (Gás, Embalagem)
+      const custoIndireto = indiretoTipo === 'percent'
+        ? custoIngredientes * (indiretoVal / 100)
+        : indiretoVal;
+
+      // 5. Totais e Unitários
+      const custoTotalReceita = custoIngredientes + custoMaoDeObra + custoFixoAplicado + custoIndireto;
+      const custoPorUnidade = custoTotalReceita / rendimento;
+
+      const precoVendaReceita = custoTotalReceita * (1 + markup / 100);
+      const precoVendaUnidade = precoVendaReceita / rendimento;
+
+      const lucroTotalReceita = precoVendaReceita - custoTotalReceita;
+      const lucroPorUnidade = precoVendaUnidade - custoPorUnidade;
+      const margemReal = precoVendaUnidade > 0 ? (lucroPorUnidade / precoVendaUnidade) * 100 : 0;
+
+      // Atualiza a interface
+      document.getElementById('rec-res-preco-un').textContent = formatadorBRL.format(precoVendaUnidade);
+      document.getElementById('rec-res-preco-total').textContent = `Receita inteira (${rendimento} un): ${formatadorBRL.format(precoVendaReceita)}`;
+      
+      document.getElementById('rec-res-custo-ing').textContent = formatadorBRL.format(custoIngredientes);
+      document.getElementById('rec-res-custo-mo').textContent = formatadorBRL.format(custoMaoDeObra);
+      document.getElementById('rec-res-custo-fixo').textContent = formatadorBRL.format(custoFixoAplicado);
+      document.getElementById('rec-res-custo-ind').textContent = formatadorBRL.format(custoIndireto);
+      document.getElementById('rec-res-custo-total').textContent = formatadorBRL.format(custoTotalReceita);
+      document.getElementById('rec-res-custo-un').textContent = formatadorBRL.format(custoPorUnidade);
+      document.getElementById('rec-res-lucro-un').textContent = formatadorBRL.format(lucroPorUnidade);
+      document.getElementById('rec-res-lucro-total').textContent = formatadorBRL.format(lucroTotalReceita);
+
+      return {
+        rendimento,
+        custoFixoAplicado,
+        custoTotalReceita,
+        custoPorUnidade,
+        precoVendaReceita,
+        precoVendaUnidade,
+        lucroPorUnidade,
+        margemReal
+      };
+    }
+
+    function salvarReceita(event) {
+      event.preventDefault();
+      const nome = document.getElementById('rec-nome').value.trim();
+      if (!nome) return;
+
+      const calc = calcularReceita();
+
+      const novoProduto = {
+        id: 'prod-' + Date.now(),
+        tipo: 'Receita',
+        nome: nome,
+        custoTotal: calc.custoPorUnidade,
+        precoVenda: calc.precoVendaUnidade,
+        lucroUnitario: calc.lucroPorUnidade,
+        margemReal: calc.margemReal,
+        detalhes: `Rendimento: ${calc.rendimento} un | Fixos rateados: ${formatadorBRL.format(calc.custoFixoAplicado)}`
+      };
+
+      estado.produtos.unshift(novoProduto);
+      salvarNoStorage();
+      renderizarCatalogo();
+      mostrarToast(`Receita "${nome}" salva no catálogo!`);
+    }
+
+    function resetarFormReceita() {
+      document.getElementById('form-receita').reset();
+      document.getElementById('lista-ingredientes-receita').innerHTML = '';
+      adicionarLinhaIngrediente();
+      calcularReceita();
+    }
+
+    /* =========================================================================
+       7. MÓDULO 5: CATÁLOGO DE PRODUTOS SALVOS, BACKUP JSON E WHATSAPP
+       ========================================================================= */
+    function renderizarCatalogo() {
+      const grid = document.getElementById('grid-produtos-salvos');
+      const termo = document.getElementById('busca-catalogo').value.toLowerCase().trim();
+
+      const filtrados = estado.produtos.filter(p => 
+        p.nome.toLowerCase().includes(termo) || 
+        p.tipo.toLowerCase().includes(termo)
+      );
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `
+          <div class="card empty-state" style="grid-column: 1 / -1;">
+            <p>Nenhum produto salvo no catálogo ainda.</p>
+            <small>Use as abas <strong>Revenda</strong> ou <strong>Precificação de Receitas</strong> para calcular e salvar seus produtos.</small>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(prod => {
+        const badgeClass = prod.tipo === 'Receita' ? 'tag-green' : 'tag-blue';
+        return `
+          <div class="product-card">
+            <div>
+              <div class="product-card-header">
+                <div class="product-card-title">${prod.nome}</div>
+                <span class="tag ${badgeClass}">${prod.tipo}</span>
+              </div>
+              <div class="product-card-price">${formatadorBRL.format(prod.precoVenda)}</div>
+              <div class="product-card-meta">
+                <span><strong>Custo Unitário Total:</strong> ${formatadorBRL.format(prod.custoTotal)}</span>
+                <span><strong>Lucro Líquido:</strong> <span style="color: var(--success); font-weight: 700;">${formatadorBRL.format(prod.lucroUnitario)}</span> (${prod.margemReal.toFixed(1)}%)</span>
+                <span style="margin-top: 0.25rem; font-size: 0.78rem;">${prod.detalhes}</span>
+              </div>
+            </div>
+            <div class="product-card-actions no-print">
+              <button type="button" class="btn btn-outline" style="flex: 1; font-size: 0.8rem;" onclick="copiarItemWhatsApp('${prod.id}')">
+                📲 WhatsApp
+              </button>
+              <button type="button" class="btn btn-danger-ghost" title="Excluir produto" onclick="excluirProduto('${prod.id}')">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function excluirProduto(id) {
+      if (confirm('Deseja remover este produto do catálogo?')) {
+        estado.produtos = estado.produtos.filter(p => p.id !== id);
+        salvarNoStorage();
+        renderizarCatalogo();
+        mostrarToast('Produto removido.');
+      }
+    }
+
+    function copiarItemWhatsApp(id) {
+      const prod = estado.produtos.find(p => p.id === id);
+      if (!prod) return;
+
+      const texto = `✨ *${prod.nome}*\n💰 Valor: *${formatadorBRL.format(prod.precoVenda)}*\n📋 ${prod.detalhes}`;
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast('Oferta copiada para colar no WhatsApp!');
+      });
+    }
+
+    function copiarResumoWhatsApp() {
+      if (estado.produtos.length === 0) {
+        mostrarToast('Nenhum produto salvo para copiar.');
+        return;
+      }
+
+      let texto = `📊 *TABELA DE PREÇOS — PRECIFICAPRO*\n\n`;
+      estado.produtos.forEach((p, idx) => {
+        texto += `${idx + 1}. *${p.nome}* (${p.tipo})\n`;
+        texto += `   💵 Preço de Venda: *${formatadorBRL.format(p.precoVenda)}*\n`;
+        texto += `   📉 Custo Total: ${formatadorBRL.format(p.custoTotal)} | Lucro: ${formatadorBRL.format(p.lucroUnitario)}\n\n`;
+      });
+
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast('Catálogo completo copiado para o WhatsApp!');
+      });
+    }
+
+    function exportarBackupJSON() {
+      const dadosBackup = {
+        sistema: 'PrecificaPro ERP',
+        dataExportacao: new Date().toISOString(),
+        gastosFixos: estado.gastosFixos,
+        configRateio: estado.configRateio,
+        insumos: estado.insumos,
+        produtos: estado.produtos
+      };
+
+      const blob = new Blob([JSON.stringify(dadosBackup, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      
+      const dataHoje = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `backup-precificapro-${dataHoje}.json`;
+      link.click();
+      
+      URL.revokeObjectURL(url);
+      mostrarToast('Backup JSON baixado com sucesso!');
+    }
+
+    function importarBackupJSON(event) {
+      const arquivo = event.target.files[0];
+      if (!arquivo) return;
+
+      const leitor = new FileReader();
+      leitor.onload = function(e) {
+        try {
+          const dados = JSON.parse(e.target.result);
+          if (Array.isArray(dados.insumos) && Array.isArray(dados.produtos)) {
+            estado.gastosFixos = Array.isArray(dados.gastosFixos) ? dados.gastosFixos : [];
+            if (dados.configRateio) {
+              estado.configRateio = dados.configRateio;
+              document.getElementById('gf-horas-mes').value = estado.configRateio.horasMes;
+              document.getElementById('gf-vendas-mes').value = estado.configRateio.vendasMes;
+            }
+            estado.insumos = dados.insumos;
+            estado.produtos = dados.produtos;
+            
+            salvarNoStorage();
+            renderizarTabelaGastosFixos();
+            renderizarTabelaInsumos();
+            renderizarCatalogo();
+            atualizarSelectsDeIngredientes();
+            calcularRevenda();
+            calcularReceita();
+            mostrarToast('Backup restaurado com sucesso!');
+          } else {
+            alert('Arquivo JSON inválido ou incompatível.');
+          }
+        } catch (err) {
+          alert('Erro ao ler o arquivo de backup.');
+        }
+        event.target.value = '';
+      };
+      leitor.readAsText(arquivo);
+    }
+  </script>
 </body>
 </html>
